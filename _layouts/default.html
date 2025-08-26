@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ page.title }} - {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<header class="site-header">
+  <nav class="navbar">
+    <div class="nav-right">
+      <div id="lang-toggle" class="lang-toggle">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="ja">日本語</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const maxYears = 10;
+
+  const skillsSection = document.querySelector("#skills");
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Animate blocks
+        skillsSection.querySelectorAll(".skill-blocks").forEach(container => {
+          const years = parseInt(container.getAttribute("data-years"), 10);
+          container.innerHTML = ""; // clear previous blocks
+          
+          for (let i = 0; i < years; i++) {
+            const block = document.createElement("div");
+            block.classList.add("skill-block");
+            
+            // Add years text in last block
+            if (i === years - 1) {
+              block.textContent = years + " yr" + (years > 1 ? "s" : "");
+              block.style.display = "flex";
+              block.style.alignItems = "center";
+              block.style.justifyContent = "flex-end";
+              block.style.paddingRight = "4px";
+              block.style.fontSize = "0.7rem";
+              block.style.color = "#121212";
+              block.style.fontFamily = "'Press Start 2P', cursive";
+            }
+
+            block.style.opacity = "0";  // start invisible
+            container.appendChild(block);
+
+            // Animate with delay
+            setTimeout(() => {
+              block.style.transition = "opacity 0.3s, transform 0.3s";
+              block.style.opacity = "1";
+              block.style.transform = "translateY(0)";
+            }, i * 150); // 150ms stagger between blocks
+          }
+        });
+
+        obs.unobserve(skillsSection); // animate only once
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(skillsSection);
+});
+</script>
+
+<body>
+  {% unless page.url == "/" %}
+    <header>
+      <h1><a href="{{ "/" | relative_url }}">{{ site.title }}</a></h1>
+      <nav>
+        <a href="{{ "/" | relative_url }}">Home</a>
+        <a href="{{ "/projects/" | relative_url }}">Projects</a>
+        <a href="{{ "/contact/" | relative_url }}">Contact</a>
+      </nav>
+    </header>
+  {% endunless %}
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer>
+    <p>© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+  </footer>
+
+<script>
+const toggleButtons = document.querySelectorAll('#lang-toggle button');
+const enSections = document.querySelectorAll('.lang.en');
+const jaSections = document.querySelectorAll('.lang.ja');
+
+// Default language
+let currentLang = localStorage.getItem('lang') || 'en';
+setLang(currentLang);
+
+toggleButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.getAttribute('data-lang');
+    setLang(lang);
+    localStorage.setItem('lang', lang);
+  });
+});
+
+function setLang(lang) {
+  // Show/hide sections
+  enSections.forEach(el => el.style.display = (lang === 'en') ? 'block' : 'none');
+  jaSections.forEach(el => el.style.display = (lang === 'ja') ? 'block' : 'none');
+
+  // Update active button
+  toggleButtons.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-lang') === lang));
+
+  // Update <html lang>
+  document.documentElement.setAttribute('lang', lang);
+}
+</script>
+
+
+</body>
+
+</html>

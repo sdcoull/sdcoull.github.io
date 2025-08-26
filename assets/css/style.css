@@ -1,0 +1,370 @@
+/* Base styles */
+body {
+  font-family: 'Press Start 2P', cursive;
+  margin: 0;
+   background-color: #242424; /* slate gray */
+  color: #f0f0f0; /* main text */
+  line-height: 1.6;
+}
+
+/* English sections */
+.lang.en {
+  font-family: 'Press Start 2P', cursive, sans-serif;
+}
+
+/* Japanese sections */
+.lang.ja {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+}
+
+/* Links */
+a {
+  color: #ff477e; /* accent */
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff77a9; /* hover accent */
+  text-decoration: underline;
+}
+
+/* Secondary text */
+.text-muted {
+  color: #bbbbbb;
+}
+
+/* Header + nav */
+header {
+  background: #111;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+header h1 a {
+  color: #ff477e;
+  text-decoration: none;
+}
+
+nav {
+  margin-top: 1rem;
+}
+
+nav a {
+  margin: 0 1rem;
+  color: #ff477e;
+  text-decoration: none;
+}
+nav a:hover {
+  color: #ff77a9;
+}
+
+/* Sections */
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+/* Skills Section */
+.skill {
+  margin: 1.5rem 0;
+}
+
+.skill-name {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+}
+
+.skill-blocks {
+  display: flex;
+  gap: 6px;
+  width: 100%; /* bar stretches full width */
+  max-width: 800px; /* optional: keeps it from being too wide */
+}
+
+.skill-block {
+  flex: 1;
+  max-width: calc(100% / 10 - 6px);
+  height: 24px;
+  background: #ff477e;
+  box-shadow: 2px 2px 0px #121212;
+  transform: translateY(-10px); /* start slightly up for drop effect */
+}
+
+/* Project list (on homepage) */
+ul {
+  list-style: none;
+  padding: 0;
+}
+ul li {
+  margin: 0.5rem 0;
+}
+ul li a {
+  color: #ff477e;
+  text-decoration: none;
+}
+ul li a:hover {
+  color: #ffd166;
+}
+
+/* Hero section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full screen height */
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #ff477e;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hero-links a {
+  margin: 0 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #ff477e;
+  border-radius: 8px;
+  color: #ff477e;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.hero-links a:hover {
+  background: #ff477e;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Scroll down arrow */
+.scroll-down {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 2rem;
+  color: #ff477e;
+  animation: bounce 1.5s infinite;
+  cursor: default;
+  text-decoration: none;
+}
+
+.scroll-down:hover {
+  color: #ff75a0;
+}
+
+/* Enable smooth scrolling site-wide */
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(10px);
+  }
+  60% {
+    transform: translateY(5px);
+  }
+}
+
+/* Hero needs relative position for arrow */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+/* General section spacing (but not hero) */
+main > section,
+main > article,
+main > div:not(.hero) {
+  padding: 6rem 2rem;
+}
+
+
+/* Markdown-generated headings (##) usually create <h2> elements */
+main h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+.timeline {
+  position: relative;
+  margin: 2rem auto;
+  width: 80%;
+  text-align: center; /* center the content */
+}
+
+/* Line only between items */
+.timeline-item {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 2rem; /* space between entries */
+  background: #ff477e;
+}
+
+.timeline-content h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.timeline-content .date {
+  display: block;
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 0.5rem;
+}
+
+
+/* Project detail page */
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 3px solid #ff477e;
+  margin: 1rem 0;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  background: #111;
+  color: white;
+  padding: 1rem;
+  margin-top: 3rem;
+  font-size: 0.8rem;
+}
+
+/* Project page */
+.project-list {
+  list-style: none;
+  padding: 0;
+}
+.project-list li {
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border-left: 5px solid #ff477e;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.project-list li:hover {
+  transform: translateX(8px);
+  background: #fff7fa;
+}
+.project-list a {
+  text-decoration: none;
+  color: #111;
+  font-weight: bold;
+}
+
+/* Section headings */
+section h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: #ff477e;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+/* Retro underline accent (hidden by default) */
+section h2::after {
+  content: "";
+  display: block;
+  width: 0; /* start hidden */
+  height: 3px;
+  background: #ff477e;
+  margin: 0.5rem auto 0;
+  transition: width 0.6s ease-out;
+}
+
+/* Active state when section is visible */
+section.visible h2::after {
+  width: 60%;
+}
+
+/* Floating header */
+.site-header {
+  position: absolute;  
+  top: 0;
+  left: 0;
+  width: 100%;       
+  z-index: 1000;
+  background: transparent; 
+  padding: 1rem 2rem;
+  box-sizing: border-box; 
+}
+
+.navbar {
+  display: block; /* doesn’t need flex now */
+  position: relative; /* container for absolutely positioned toggle */
+}
+
+/* Floating toggle fixed to top-right of header */
+.lang-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  display: flex;
+  border: 2px solid #ff477e;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #242424;
+  z-index: 1001; /* above hero */
+}
+
+/* Toggle buttons */
+.lang-toggle button {
+  background: transparent;
+  border: none;
+  color: #ff477e;
+  font-family: 'Press Start 2P', cursive;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-toggle button.active {
+  background: #ff477e;
+  color: #121212;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .lang-toggle {
+    top: 1rem;
+    right: 1rem;
+  }
+}
